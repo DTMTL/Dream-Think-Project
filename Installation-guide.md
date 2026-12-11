@@ -111,33 +111,52 @@ make localmodconfig
 if u want to us the system without initramfs put this
 
 ./scripts/config --enable DEVTMPFS
+
 ./scripts/config --enable DEVTMPFS_MOUNT
+
 ./scripts/config --enable BLK_DEV_SD
+
 ./scripts/config --enable SATA_AHCI
+
 ./scripts/config --enable BLK_DEV_NVME
+
 ./scripts/config --enable USB_SUPPORT
+
 ./scripts/config --enable USB_XHCI_HCD
+
 ./scripts/config --enable USB_EHCI_HCD
+
 ./scripts/config --enable USB_STORAGE
+
 ./scripts/config --enable USB_UAS
 
 
 # Choose a *_FS u need, depends u FS, use a one of this
 
-./scripts/config --enable EXT4_FS       # For ext4
-./scripts/config --enable BTRFS_FS      # For btrfs
-./scripts/config --enable XFS_FS        # For xfs
-./scripts/config --enable F2FS_FS       # For f2fs
-./scripts/config --enable JFS_FS        # For jfs
-./scripts/config --enable REISERFS_FS   # For reiserfs (older kernels only)
+./scripts/config --enable EXT4_FS       
+
+./scripts/config --enable BTRFS_FS      
+
+./scripts/config --enable XFS_FS        
+
+./scripts/config --enable F2FS_FS       
+
+./scripts/config --enable JFS_FS        
+
+./scripts/config --enable REISERFS_FS   # old kernels
 
 # Note: ZFS is OUT OF HERE... cuz needs initramfs and OpenZFS/DKMS, soo, that step need a external configuration
 
 ./scripts/config --enable VFAT_FS
+
 ./scripts/config --enable NLS_CODEPAGE_437
+
 ./scripts/config --enable NLS_ISO8859_1
+
 ./scripts/config --enable SYSFB_SIMPLEFB
+
 ./scripts/config --enable DRM_FBDEV_EMULATION
+
 ./scripts/config --disable FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER
 
 make olddefconfig
