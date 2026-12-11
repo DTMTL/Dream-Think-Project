@@ -113,7 +113,14 @@ timeout: 15
     protocol: linux
     path: boot():/vmlinuz-7.x.x
     resolution: 1024x768
-    cmdline: root=PARTUUID=PEGA_AQUI_EL_PARTUUID rw init=/Exosystem/sbin/init rootwait loglevel=7
+    cmdline: root=PARTUUID=PARTUUID_UID_UUID rw init=/Exosystem/sbin/init rootwait loglevel=7
+
+before for ABSOLUTELY DOING OTHER THINGS
+make passwd root
+and put u passwd
+if u are lazy for that
+do that bro, i put a password for root before but, the password is literally a joke
+so im NOT remind that
 
 now do cd /
 do sync
@@ -123,3 +130,4 @@ do reboot
 make sure the system it works, if do not works, make a pull request and in someting moment i fix that
 if the wifi dosen't works, it's my error
 i gonna fix ir on the 0.2 or 0.1.1 fix
+
