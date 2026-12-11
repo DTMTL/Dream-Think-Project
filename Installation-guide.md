@@ -3,9 +3,9 @@ Installation guide for Dream Think Linux (BASEFULL)
 this a official (and unconcistend) installation guide for Dream-THink Linux (or Dream-Think Linux Unnestable Ussable Version (UUV))
 in this guide i gonna guide u for installing Dream-Think...
 
-#####################
+
 #     ^DISKS^       #
-#####################
+
 
 this part is super necesary for installing Dream-THink Linux (UUV)
 in you primary distro use: lsblk -f (or blkid, use whatever u think is correct) and after use fdisk/gdisk/cfdisk
@@ -59,9 +59,9 @@ tar -xJpf Dream-Think-0.1-UUV-BASEFULL-x86_64.tar.xz -C /mnt/???
 blkid /dev/sdXY /dev/sdXY /dev/sdXY (and if u have more, put more on this part)
 now after this now come to
 
-###################################
-#    ~*Installing the system*~    #
-###################################
+
+#    *Installing the system*    #
+
 
 mkidr -p /mnt/???/Think-Boot/Boot
 mkdir -p /mnt/???/Think-Boot/Boot/EFI/BOOT
@@ -109,11 +109,11 @@ configure limine.conf, and put someting like this
 
 timeout: 15
 
-/Dream-Think OS (Linux 7.3.8)
-    protocol: linux
-    path: boot():/vmlinuz-7.x.x
-    resolution: 1024x768
-    cmdline: root=PARTUUID=PARTUUID_UID_UUID rw init=/Exosystem/sbin/init rootwait loglevel=7
+*/Dream-Think OS (Linux 7.3.8)
+*    protocol: linux
+*    path: boot():/vmlinuz-7.x.x
+*    resolution: 1024x768
+*    cmdline: root=PARTUUID=PARTUUID_UID_UUID rw init=/Exosystem/sbin/init rootwait loglevel=7
 
 before for ABSOLUTELY DOING OTHER THINGS
 make passwd root
