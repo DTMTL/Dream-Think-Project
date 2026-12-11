@@ -109,12 +109,15 @@ configure limine.conf, and put someting like this
 
 timeout: 15
 
-*/Dream-Think OS (Linux 7.3.8)
+/Dream-Think OS (Linux 7.3.8)
 *    protocol: linux
 *    path: boot():/vmlinuz-7.x.x
 *    resolution: 1024x768
 *    cmdline: root=PARTUUID=PARTUUID_UID_UUID rw init=/Exosystem/sbin/init rootwait loglevel=7
 
+(don't copy and paste this part, or limine dosen't boot)
+
+(if u are a extremedly dumb, do "chroot /mnt/??? /Exosystem/bin/bash" and whe u are in chroot, do "source /Exosystem/etc/profile")
 before for ABSOLUTELY DOING OTHER THINGS
 make passwd root
 and put u passwd
