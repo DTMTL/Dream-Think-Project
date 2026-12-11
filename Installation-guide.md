@@ -61,9 +61,7 @@ mount /dev/sdXY /mnt/???
 
 cd /mnt/???
 
-links https://github.com/DTMTL/Dream-Think-Project/releases/download/system/Dream-Think-0.1-UUV-BASEFULL-
-
-x86_64.tar.xz
+links https://github.com/DTMTL/Dream-Think-Project/releases/download/system/Dream-Think-0.1-UUV-BASEFULL-x86_64.tar.xz
 
 (or use the thing u wnat to use, i roccomend to use links, but, if u want to install wit wget or curl, do, but i don't use that for installing .tar.xz/gz)
 
