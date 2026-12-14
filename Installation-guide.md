@@ -1,3 +1,5 @@
+# warning, this installation for now y obsolete.
+
 Installation guide for Dream Think Linux (BASEFULL)
 
 this a official (and unconcistend) installation guide for Dream-THink Linux (or Dream-Think Linux Unnestable Ussable Version (UUV))
