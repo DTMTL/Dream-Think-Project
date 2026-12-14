@@ -1,4 +1,4 @@
-# warning, this installation for now y obsolete.
+# warning, this installation for now is obsolete.
 
 Installation guide for Dream Think Linux (BASEFULL)
 
