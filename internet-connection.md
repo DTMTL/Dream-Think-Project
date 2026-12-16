@@ -1,4 +1,4 @@
-# Dream-Think Internet connection guide (is HORRORFUL)
+# Dream-Think Internet connection guide (it's HORRORFUL)
 
 Dream-Think manages the internet without D-Bus or iwd, uses **wpa_supplicant** and **sdhcp**, no OpenSSL, yes LibreSSL (i'm larp larp larp sahur)
 
