@@ -40,7 +40,7 @@ Dream-Think contains whit too much minimall things, like:
 
 This part is too necesary for installing DT, the frist part u need to do fdisk, cfdisk, gdisk or something on u /dev/sdXY
 
-afther that u need to do:
+after that u need to do:
 
 mkfs.vfat -F 32 /dev/sdXY
 
@@ -52,7 +52,7 @@ or: mkfs.xfs /dev/sdXY
 
 or or or or or or (Im freddy fazbear): mkfs.btrfs /dev/sdXY
 
-afther that:
+after that:
 
 mkdir -p /mnt/???
 
@@ -86,42 +86,46 @@ UUID=<UUID_SWAP>   none              swap     pri=1               0     0
 
 mount the virtual system
 
-'''sh
+
 mkdir -p /mnt/think/{dev,proc,sys,run,tmp}
+
 mount -t devtmpfs devtmpfs /mnt/think/dev
+
 mkdir -p /mnt/think/dev/pts
+
 mount -t devpts devpts /mnt/think/dev/pts
+
 mount -t proc proc /mnt/think/proc
+
 mount -t sysfs sysfs /mnt/think/sys
+
 mount -t tmpfs tmpfs /mnt/think/run
-'''
+
 
 now:
 
-'''sh
 chroot /mnt/think /Exosystem/bin/bash
 
 source /Exosystem/etc/profile
 
 passwd
 echo "Dream-Think" > /Exosystem/etc/hostname
-'''
+
 now exit from the enviroment
 
 go to /mnt/???/Exosystem/src
 
-'''sh
 tar -xf linux-*.tar.xz
 
 cd linux-7.x.x
-'''
+
 now copy u .config, a minimall config is recomment for this step, for dosen't use a initramfs
 
 now do make olddefconfig
 
-afther that do: make -j$(nproc)
+after that do: make -j$(nproc)
 
-afther compiling: make INSTALL_MOD_PATH=/mnt/???/Exosystem modules_install
+after compiling: make INSTALL_MOD_PATH=/mnt/???/Exosystem modules_install
 
 if u want do cp -r arch/x86/boot/bzImage /mnt/???/Think-Boot/Boot (old method)
 
@@ -135,30 +139,26 @@ new method: make INSTALL_PATH=/mnt/???/Think-Boot/Boot install
 
 Install on u distro, Limine, when y have it, do:
 
-'''sh
 doas cp /usr/share/limine/BOOTX64.EFI /mnt/think/Think-Boot/Boot/EFI/BOOT/
-'''
-afther that go to /mnt/???/Think-Boot/Boot
+
+after that go to /mnt/???/Think-Boot/Boot
 
 make limine.conf whit whatever
 
 'nano, EOF or vi' whatever u want
 
-'''ini
 timeout: 10
 
 /Dream-Think OS 0.1.2
     protocol: linux
     path: boot():/vmlinuz-Dream-Think
     cmdline: root=PARTUUID=<ROOT_PARTUUID> rw rootwait init=/Exosystem/sbin/init
-'''
+
 
 afther that do:
 
-'''sh
 cd
 sync
 umount -R /mnt/think
-'''
 
 see yaa in new installation guide (0.2)
