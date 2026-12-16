@@ -1,241 +1,164 @@
-# warning, this installation for now is obsolete.
+# Dream-Think 0.1.2 Nearb instllation guide (only x86_64)
 
-Installation guide for Dream Think Linux (BASEFULL)
+Dream-Think is a minimal source based distro oriented to a niche for alt FHS
 
-this a official (and unconcistend) installation guide for Dream-THink Linux (or Dream-Think Linux Unnestable Ussable Version (UUV))
+Dream-Think contains whit too much minimall things, like:
 
-in this guide i gonna guide u for installing Dream-Think...
+**Musl**
 
+**LLVM/Clang**
 
-#     ^DISKS^       #
+**ToyBox**
 
+**sdhcp**
 
-this part is super necesary for installing Dream-THink Linux (UUV)
+**eudevd**
 
-in you primary distro use: lsblk -f (or blkid, use whatever u think is correct) and after use fdisk/gdisk/cfdisk
+**wpa_supplicant**
 
-# representation of cfdisk
+**gnu grep, gnu awk, gnu gperf**
 
-                                                          Disk: /dev/sda
-                                      Size: 223.57 GiB, 240057409536 bytes, 468862128 sectors
-                                    Label: gpt, identifier: C36EE5D2-D193-4FD4-BAD8-A2D257F60432
+**Links**
 
-    Device                             Start                  End              Sectors              Size Type
-    /dev/sda1                           2048              1845247              1843200              900M EFI System
-    /dev/sda2                        1845248              6039551              4194304                2G Linux swap
->>  /dev/sda3                        6039552            468860927            462821376            220.7G Linux filesystem
+**LibreSSL**
 
+**sbase (i think)**
 
+**Limine**
 
+**cmake**
 
+**bmake**
 
+**SysV**
 
- ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │ Partition UUID: 5A90490E-FD58-4DA2-B23A-64E4FC24CD42                                                                           │
- │ Partition type: Linux filesystem (0FC63DAF-8483-4772-8E79-3D69D8477DE4)                                                        │
- │Filesystem UUID: c9cb5254-7c00-4b45-bcb7-2a5a0695cd95                                                                           │
- │     Filesystem: ext4                                                                                                           │
- │     Mountpoint: / (mounted)                                                                                                    │
- └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-                         [ Delete ]  [ Resize ]  [  Quit  ]  [  Type  ]  [  Help  ]  [  Write ]  [  Dump  ]
+**Bash**
 
+**and etc**
 
-                                                Quit program without writing changes
-select delete for the sda u want errase, when u do that on every /dev/sdaY (or /dev/sdXY) make sure to press 
+# **DISK**
 
-write, if u do on diferent disk, make sure it's not u principal disk.
+This part is too necesary for installing DT, the frist part u need to do fdisk, cfdisk, gdisk or something on u /dev/sdXY
 
-Installing Dream-Think have 2 consecuences: super stress and heavy head dolor.
-
-make sure to using u favorite file system type
-
-mkfs.ext4 /dev/sdXY
-mkfs.xfs /dev/sdXY
-mkfs.btrfs /dev/sdXY
-(or whatever)
+afther that u need to do:
 
 mkfs.vfat -F 32 /dev/sdXY
-mkswap /dev/sdXY
 
-after that.
+mkswap /dev/sdbXY
+
+mkfs.ext4 /dev/sdXY
+
+or: mkfs.xfs /dev/sdXY
+
+or or or or or or (Im freddy fazbear): mkfs.btrfs /dev/sdXY
+
+afther that:
+
+mkdir -p /mnt/???
 
 mount /dev/sdXY /mnt/???
 
 cd /mnt/???
 
-links https://github.com/DTMTL/Dream-Think-Project/releases/download/system/Dream-Think-0.1-UUV-BASEFULL-x86_64.tar.xz
-
-(or use the thing u wnat to use, i roccomend to use links, but, if u want to install wit wget or curl, do, but i don't use that for installing .tar.xz/gz)
-
-tar -xJpf Dream-Think-0.1-UUV-BASEFULL-x86_64.tar.xz -C /mnt/???
-
-blkid /dev/sdXY /dev/sdXY /dev/sdXY (and if u have more, put more on this part)
-
-now after this now come to
+links https://github.com/DTMTL/Dream-Think-Project/releases/download/Nearb/Dream-Think-0.1.2-Nearb-basefull-x86_64.tar.xz
 
 
-#    *Installing the system*    #
-
-
-mkidr -p /mnt/???/Think-Boot/Boot
+tar --numeric-owner -xvpf Dream-Think-0.1.2-Nearb-basefull-x86_64.tar.xz -C /mnt/???
 
 mkdir -p /mnt/???/Think-Boot/Boot/EFI/BOOT
 
-(for dream-think, i recomend to use limine boot, cus is good for this system, and i do it native)
+mount /dev/sdXY /mnt/???/Think-Boot/Boot
 
-cp -r /usr/share/limine/BOOTX64.EFI /mnt/???/Think-Boot/Boot/EFI/BOOT/
+> **important**: nothing, only use for now on every installation: --numeric-owner
 
-now for that go to:
+now: go to Exosystem/etc
 
-cd /mnt/???/Exosystem/
+edit fstab
 
-mkdir sources
+and would looks like
 
-cd sources
+**# file system                               mount-point       type     options             dump  fsck**
+UUID=<UUID_ROOT>   /                 ext4     defaults            1     1
+UUID=<UUID_BOOT>                             /Think-Boot/Boot  vfat     umask=0077          0     1
+UUID=<UUID_SWAP>   none              swap     pri=1               0     0
 
-(or just do mkdir -p /mnt/???/Exosystem/sources && cd /mnt/???/Exosystem/sources)
+# go chroot
 
-links https://kernel.org
-when u do that, MAKE SURE TO DOWNLOAD THE KERNEL, the kernel u want, i reccomend 6.16.67 cus is LTS
+mount the virtual system
 
-if u want, use a modern kernel, but MAKE SURE IT'S COMPATIBLE, i use the 7.3.8on my personal practice, and it works
+'''sh
+mkdir -p /mnt/think/{dev,proc,sys,run,tmp}
+mount -t devtmpfs devtmpfs /mnt/think/dev
+mkdir -p /mnt/think/dev/pts
+mount -t devpts devpts /mnt/think/dev/pts
+mount -t proc proc /mnt/think/proc
+mount -t sysfs sysfs /mnt/think/sys
+mount -t tmpfs tmpfs /mnt/think/run
+'''
 
-and before i use the 6.16.67, both works good, but i reccomend the 7.x
+now:
 
-tar -xf linux-7.x.x.tar.xz
+'''sh
+chroot /mnt/think /Exosystem/bin/bash
 
-cd linux-*.x
+source /Exosystem/etc/profile
 
-make localmodconfig
+passwd
+echo "Dream-Think" > /Exosystem/etc/hostname
+'''
+now exit from the enviroment
 
-(or ask to you ai what u do need for don't use initramfs, i don't recomend use ai for this step, cus u need what are u doing)
+go to /mnt/???/Exosystem/src
 
-if u want to us the system without initramfs put this
+'''sh
+tar -xf linux-*.tar.xz
 
-./scripts/config --enable DEVTMPFS
+cd linux-7.x.x
+'''
+now copy u .config, a minimall config is recomment for this step, for dosen't use a initramfs
 
-./scripts/config --enable DEVTMPFS_MOUNT
+now do make olddefconfig
 
-./scripts/config --enable BLK_DEV_SD
+afther that do: make -j$(nproc)
 
-./scripts/config --enable SATA_AHCI
+afther compiling: make INSTALL_MOD_PATH=/mnt/???/Exosystem modules_install
 
-./scripts/config --enable BLK_DEV_NVME
+if u want do cp -r arch/x86/boot/bzImage /mnt/???/Think-Boot/Boot (old method)
 
-./scripts/config --enable USB_SUPPORT
+new method: make INSTALL_PATH=/mnt/???/Think-Boot/Boot install
 
-./scripts/config --enable USB_XHCI_HCD
+> **note** nothing... if u ar using a internal NVMe/ssd, use: ' BLK_DEV_NVME / SATA_ACHI / USB_STORGE ', 
 
-./scripts/config --enable USB_EHCI_HCD
+---
 
-./scripts/config --enable USB_STORAGE
+# installing bootloader (Limine, recommend)
 
-./scripts/config --enable USB_UAS
+Install on u distro, Limine, when y have it, do:
 
+'''sh
+doas cp /usr/share/limine/BOOTX64.EFI /mnt/think/Think-Boot/Boot/EFI/BOOT/
+'''
+afther that go to /mnt/???/Think-Boot/Boot
 
-# Choose a *_FS u need, depends u FS, use a one of this
+make limine.conf whit whatever
 
-./scripts/config --enable EXT4_FS       
+'nano, EOF or vi' whatever u want
 
-./scripts/config --enable BTRFS_FS      
+'''ini
+timeout: 10
 
-./scripts/config --enable XFS_FS        
+/Dream-Think OS 0.1.2
+    protocol: linux
+    path: boot():/vmlinuz-Dream-Think
+    cmdline: root=PARTUUID=<ROOT_PARTUUID> rw rootwait init=/Exosystem/sbin/init
+'''
 
-./scripts/config --enable F2FS_FS       
+afther that do:
 
-./scripts/config --enable JFS_FS        
+'''sh
+cd
+sync
+umount -R /mnt/think
+'''
 
-./scripts/config --enable REISERFS_FS   # old kernels
-
-# Note: ZFS is OUT OF HERE... cuz needs initramfs and OpenZFS/DKMS, soo, that step need a external configuration
-
-./scripts/config --enable VFAT_FS
-
-./scripts/config --enable NLS_CODEPAGE_437
-
-./scripts/config --enable NLS_ISO8859_1
-
-./scripts/config --enable SYSFB_SIMPLEFB
-
-./scripts/config --enable DRM_FBDEV_EMULATION
-
-./scripts/config --disable FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER
-
-make olddefconfig
-
-
-make menuconfig
-
-(configure the things u want)
-
-make (or put make -j2 or more)
-
-two things U NED TO DON'T DO
-
-DON'T DO make modules_install AND DON'T DO make install, but, i don't kenow what of this two u do need if u want initramfs
-
-do this
-
-make INSTALL_MOD_PATH=/mnt/???/Exosystem modules_install
-
-but DON'T USE make install, that make install u kernel in the host and don't on u future experimental system
-
-after that (excluiding make modules_install) do this for saving u kernel
-
-cp -r arch/x86/boot/bzImage /mnt/???/Think-Boot/Boot/vmlinuz-7.x.x
-
-now do cd ../../..
-
-go to /mnt/???/Exosystem/etc
-
-do nano (or EOF) fstab
-
-and put someting like that (the original fstab of .tar.xz is old fstab)
-
-
-PARTUUID=b9e27f15-fc14-44ba-ac22-b870b3e87f3e           /Think-Boot/Boot                vfat            umask=0077,tz=UTC       0 2
-PARTUUID=5a90490e-fd58-4da2-b23a-64e4fc24cd42           /               ext4            defaults,noatime                0 1
-PARTUUID=757553f5-5181-48e4-bc83-a100430e08da           none            swap            sw              0 0
-
-when u do that go again to Think-Boot/Boot
-
-configure limine.conf, and put someting like this
-
-timeout: 15
-
-/Dream-Think OS (Linux 7.3.8)
-*    protocol: linux
-*    path: boot():/vmlinuz-7.x.x
-*    resolution: 1024x768
-*    cmdline: root=PARTUUID=PARTUUID_UID_UUID rw init=/Exosystem/sbin/init rootwait loglevel=7
-
-(don't copy and paste this part, or limine dosen't boot)
-
-(if u are a extremedly dumb, do "chroot /mnt/??? /Exosystem/bin/bash" and whe u are in chroot, do "source /Exosystem/etc/profile")
-
-before for ABSOLUTELY DOING OTHER THINGS
-
-make passwd root
-
-and put u passwd
-
-if u are lazy for that
-
-do that bro, i put a password for root before but, the password is literally a joke
-
-so im NOT remind that
-
-now do cd /
-
-do sync
-
-do umount -R /mnt/??? (or the directory u put)
-
-do reboot
-
-make sure the system it works, if do not works, make a pull request and in someting moment i fix that
-
-if the wifi dosen't works, it's my error
-
-i gonna fix ir on the 0.2 or 0.1.1 fix
-
+see yaa in new installation guide (0.2)
