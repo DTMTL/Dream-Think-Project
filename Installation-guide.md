@@ -159,8 +159,8 @@ cd
 
 sync
 
-umount -R /mnt/think
-
 umount /mnt/think/dev/pts /mnt/think/dev /mnt/think/proc /mnt/think/sys /mnt/think/run /mnt/think/Think-Boot/Boot
+
+umount -R /mnt/think
 
 see yaa in new installation guide (0.2)
