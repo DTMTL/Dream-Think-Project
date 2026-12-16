@@ -13,7 +13,7 @@ normal interfaces:
 * eth0 or enp3s0
 * wireless: **wlan** or **wlp5s0**
 
-## for the users what using ethernet, it's literally soo simple
+**for the users what using ethernet, it's literally soo simple**
 
 ip link set *NAME* up
 sdhcp -e /Exosystem/etc/sdhcp.sh *NAME*
