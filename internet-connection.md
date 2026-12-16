@@ -4,7 +4,7 @@ Dream-Think manages the internet without D-Bus or iwd, uses **wpa_supplicant** a
 
 ---
 
-## check wifi
+check wifi
 
 ip link
 
@@ -20,7 +20,7 @@ sdhcp -e /Exosystem/etc/sdhcp.sh *NAME*
 
 ## wireless users have support, but, i don't know if the support is good (i only know support of rtw88, sorry for other internet cards :< )
 
-## 1
+* 1
 
 edit /Exosystem/etc/wpa_supplicant.conf
 
@@ -34,7 +34,7 @@ now do:
 wpa_passphrase "U WIFI" "U PASSWORD" >> /Exosystem/etc/wpa_supplicant
 chmod 0600 /Exosystem/etc/wpa_supplicant.conf
 
-## 2
+* 2
 
 clear everithing (not at all dud)
 
@@ -46,10 +46,10 @@ wpa_supplicant -B -i *NAME* -c /Exosystem/etc/wpa_supplicant.conf
 sleep 4
 sdhcp -e /Exosystem/etc/sdhcp.sh *NAME* &
 
-## now verify if the connection works... if dosen't, make to me a pull request, but if is an another wifi card, i'm sorry, i dosen't have an another wifi card :(
+**now verify if the connection works... if dosen't, make to me a pull request, but if is an another wifi card, i'm sorry, i dosen't have an another wifi card :(**
 
 ip addr show *NAME*
-## now on here, check if it is up
+* now on here, check if it is up
 ping -c 3 1.1.1.1
 links https://github.com/DTMTL/Dream-Think-Project/tree/main
 
