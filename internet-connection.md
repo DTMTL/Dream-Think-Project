@@ -18,7 +18,8 @@ normal interfaces:
 ip link set *NAME* up
 sdhcp -e /Exosystem/etc/sdhcp.sh *NAME*
 
-## wireless users have support, but, i don't know if the support is good (i only know support of rtw88, sorry for other internet cards :< )
+wireless users have support, but, i don't know if the support is good (i only know support of rtw88, sorry for other internet cards :< )
+---
 
 * 1
 
