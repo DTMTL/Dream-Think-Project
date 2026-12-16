@@ -32,7 +32,7 @@ country=US
 
 now do:
 
-wpa_passphrase "U WIFI" "U PASSWORD" >> /Exosystem/etc/wpa_supplicant
+wpa_passphrase "U WIFI" "U PASSWORD" >> /Exosystem/etc/wpa_supplicant.conf
 chmod 0600 /Exosystem/etc/wpa_supplicant.conf
 
 * 2
