@@ -1,8 +1,8 @@
-# Dream-Think 0.1.2 Nearb instllation guide (only x86_64)
+# Dream-Think 0.1.2 Nearb installation guide (only x86_64)
 
 Dream-Think is a minimal source based distro oriented to a niche for alt FHS
 
-Dream-Think contains whit too much minimall things, like:
+Dream-Think contains whit too much minimal things, like:
 
 **Musl**
 
@@ -38,7 +38,7 @@ Dream-Think contains whit too much minimall things, like:
 
 # **DISK**
 
-This part is too necesary for installing DT, the frist part u need to do fdisk, cfdisk, gdisk or something on u /dev/sdXY
+This part is too necessary for installing DT, the 1 part u need to do fdisk, cfdisk, gdisk or something on u /dev/sdXY
 
 after that u need to do:
 
@@ -50,7 +50,7 @@ mkfs.ext4 /dev/sdXY
 
 or: mkfs.xfs /dev/sdXY
 
-or or or or or or (Im freddy fazbear): mkfs.btrfs /dev/sdXY
+or or or or or or (I'm freddy fazbear): mkfs.btrfs /dev/sdXY
 
 after that:
 
@@ -119,7 +119,7 @@ tar -xf linux-*.tar.xz
 
 cd linux-7.x.x
 
-now copy u .config, a minimall config is recomment for this step, for dosen't use a initramfs
+now copy u .config, a minimal config is recommend for this step, for doesn't use a initramfs
 
 now do make olddefconfig
 
@@ -155,7 +155,7 @@ timeout: 10
     cmdline: root=PARTUUID=<ROOT_PARTUUID> rw rootwait init=/Exosystem/sbin/init
 
 
-afther that do:
+after that do:
 
 cd
 sync
