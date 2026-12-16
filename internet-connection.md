@@ -13,7 +13,7 @@ normal interfaces:
 * eth0 or enp3s0
 * wireless: **wlan** or **wlp5s0**
 
-**for the users what using ethernet, it's literally soo simple**
+*for the users what using ethernet, it's literally soo simple*
 
 ip link set *NAME* up
 sdhcp -e /Exosystem/etc/sdhcp.sh *NAME*
@@ -47,11 +47,14 @@ wpa_supplicant -B -i *NAME* -c /Exosystem/etc/wpa_supplicant.conf
 sleep 4
 sdhcp -e /Exosystem/etc/sdhcp.sh *NAME* &
 
-**now verify if the connection works... if dosen't, make to me a pull request, but if is an another wifi card, i'm sorry, i dosen't have an another wifi card :(**
+*now verify if the connection works... if dosen't, make to me a pull request, but if is an another wifi card, i'm sorry, i dosen't have an another wifi card :(*
 
 ip addr show *NAME*
+
 * now on here, check if it is up
+
 ping -c 3 1.1.1.1
+
 links https://github.com/DTMTL/Dream-Think-Project/tree/main
 
 congratulations, u have internet now!!! now enjoy u system :)
