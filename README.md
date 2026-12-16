@@ -7,5 +7,9 @@ Dream-Think isn't a friendly distribution, is thought for Distributions like: Ge
 
 that's all
 
+you are welcome :)
+
+(enjoy my HORRORFUL system)
+
 for every realase go to
 https://github.com/DTMTL/Dream-Think-Project/releases
