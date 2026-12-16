@@ -127,13 +127,11 @@ after that do: make -j$(nproc)
 
 after compiling: make INSTALL_MOD_PATH=/mnt/???/Exosystem modules_install
 
-if u want do cp -r arch/x86/boot/bzImage /mnt/???/Think-Boot/Boot (old method)
+if u want do cp -r arch/x86/boot/bzImage /mnt/???/Think-Boot/Boot/vmlinux-7.x.x (old method)
 
 new method: make INSTALL_PATH=/mnt/???/Think-Boot/Boot install
 
 > **note** nothing... if u ar using a internal NVMe/ssd, use: ' BLK_DEV_NVME / SATA_ACHI / USB_STORGE ', 
-
----
 
 # installing bootloader (Limine, recommend)
 
@@ -151,14 +149,18 @@ timeout: 10
 
 /Dream-Think OS 0.1.2
     protocol: linux
-    path: boot():/vmlinuz-Dream-Think
+    path: boot():/vmlinuz-7.x.x
     cmdline: root=PARTUUID=<ROOT_PARTUUID> rw rootwait init=/Exosystem/sbin/init
 
 
 after that do:
 
 cd
+
 sync
+
 umount -R /mnt/think
+
+umount /mnt/think/dev/pts /mnt/think/dev /mnt/think/proc /mnt/think/sys /mnt/think/run /mnt/think/Think-Boot/Boot
 
 see yaa in new installation guide (0.2)
