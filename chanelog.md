@@ -25,3 +25,7 @@ links works perfect
 musl is now functional
 
 replace iwd dhcpcd for wpa_supplicant and sdhcp
+
+new update:
+
+i'm creating my own package manager (it's like my system; horrorful)
