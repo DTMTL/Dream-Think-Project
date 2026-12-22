@@ -10,3 +10,5 @@ DT 0.3 is the another version i want to do, maybe on January 3 or January 10, in
 what about for 0.4 and 0.5?
 idk, only know Tentor (0.2) and Jaguar (0.3) can have those things
 for now lemme sleep
+
+update: i'm gonna launch 0.2 on 12/1/2027 or later
