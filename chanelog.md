@@ -29,3 +29,5 @@ replace iwd dhcpcd for wpa_supplicant and sdhcp
 new update:
 
 i'm creating my own package manager (it's like my system; horrorful)
+
+it's created btw, i finally creatd my package manager, at this momment, Dream-Think is frozen.
